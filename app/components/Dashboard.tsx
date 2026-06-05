@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   BarChart,
   Bar,
@@ -20,7 +20,8 @@ import {
   getMonthlyTotals,
   getCurrentMonthExpenses,
 } from '../lib/utils';
-import { TrendingUp, Wallet, Calendar, Tag } from 'lucide-react';
+import { TrendingUp, Wallet, Calendar, Tag, Share2 } from 'lucide-react';
+import ExportHub from './ExportHub';
 
 interface Props {
   expenses: Expense[];
@@ -70,6 +71,7 @@ const CustomTooltip = ({ active, payload, label }: TooltipProps) => {
 };
 
 export default function Dashboard({ expenses }: Props) {
+  const [hubOpen, setHubOpen] = useState(false);
   const thisMonth = useMemo(() => getCurrentMonthExpenses(expenses), [expenses]);
   const totalAll = useMemo(() => expenses.reduce((s, e) => s + e.amount, 0), [expenses]);
   const totalMonth = useMemo(() => thisMonth.reduce((s, e) => s + e.amount, 0), [thisMonth]);
@@ -102,6 +104,23 @@ export default function Dashboard({ expenses }: Props) {
 
   return (
     <div className="space-y-6">
+      {/* Toolbar */}
+      <div className="flex justify-end">
+        <button
+          onClick={() => setHubOpen(true)}
+          className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-semibold rounded-xl transition-all shadow-sm"
+        >
+          <Share2 className="h-4 w-4" />
+          Export Hub
+        </button>
+      </div>
+
+      <ExportHub
+        expenses={expenses}
+        isOpen={hubOpen}
+        onClose={() => setHubOpen(false)}
+      />
+
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard
