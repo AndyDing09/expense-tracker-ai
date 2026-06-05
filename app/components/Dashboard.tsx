@@ -19,8 +19,9 @@ import {
   getTotalByCategory,
   getMonthlyTotals,
   getCurrentMonthExpenses,
+  exportToCSV,
 } from '../lib/utils';
-import { TrendingUp, Wallet, Calendar, Tag } from 'lucide-react';
+import { TrendingUp, Wallet, Calendar, Tag, Download } from 'lucide-react';
 
 interface Props {
   expenses: Expense[];
@@ -102,6 +103,17 @@ export default function Dashboard({ expenses }: Props) {
 
   return (
     <div className="space-y-6">
+      {/* Export button */}
+      <div className="flex justify-end">
+        <button
+          onClick={() => exportToCSV(expenses)}
+          className="flex items-center gap-2 px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg transition-colors"
+        >
+          <Download className="h-4 w-4" />
+          Export Data
+        </button>
+      </div>
+
       {/* Summary cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard

@@ -78,11 +78,11 @@ export function getCurrentMonthExpenses(expenses: Expense[]): Expense[] {
 }
 
 export function exportToCSV(expenses: Expense[]): void {
-  const headers = ['Date', 'Amount', 'Category', 'Description'];
+  const headers = ['Date', 'Category', 'Amount', 'Description'];
   const rows = expenses.map((exp) => [
     exp.date,
-    exp.amount.toFixed(2),
     exp.category,
+    exp.amount.toFixed(2),
     `"${exp.description.replace(/"/g, '""')}"`,
   ]);
   const csv = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
